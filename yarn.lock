@@ -2,15 +2,16 @@
 # yarn lockfile v1
 
 
-"@gmod/jbrowse@^1.16.6":
-  version "1.16.6"
-  resolved "https://registry.yarnpkg.com/@gmod/jbrowse/-/jbrowse-1.16.6.tgz#a05d974fea57d04efbc7967dfcdfc559e515ff2f"
-  integrity sha512-EjCeYirJivv+tbWos6AWuobzXhBOEBGzTQU/e07c8PcYgnGJCsEDAdLPSTHx2ZQ9cSj96KoWcKddH+rqeXHEWA==
+"@gmod/jbrowse@https://github.com/GMOD/jbrowse/archive/refs/tags/1.16.9-release.tar.gz":
+  version "1.16.9"
+  resolved "https://github.com/GMOD/jbrowse/archive/refs/tags/1.16.9-release.tar.gz#0b946252d739993c4b418e103dfc871ef8f74edb"
   dependencies:
     express "^4.15.4"
     fs-extra "^4.0.1"
     node-fetch "^2.2.0"
     node-getopt "^0.2.3"
+    normalize-wheel "^1.0.1"
+    object-hash "^1.3.1"
     optimist "^0.6.1"
     shelljs "^0.7.8"
 
@@ -1567,6 +1568,11 @@ normalize-path@^2.1.1:
   dependencies:
     remove-trailing-separator "^1.0.1"
 
+normalize-wheel@^1.0.1:
+  version "1.0.1"
+  resolved "https://registry.yarnpkg.com/normalize-wheel/-/normalize-wheel-1.0.1.tgz#aec886affdb045070d856447df62ecf86146ec45"
+  integrity sha512-1OnlAPZ3zgrk8B91HyRj+eVv+kS5u+Z0SCsak6Xil/kmgEia50ga7zfkumayonZrImffAxPU/5WcyGhzetHNPA==
+
 npm-bundled@^1.0.1:
   version "1.0.3"
   resolved "https://registry.yarnpkg.com/npm-bundled/-/npm-bundled-1.0.3.tgz#7e71703d973af3370a9591bafe3a63aca0be2308"
@@ -1602,6 +1608,11 @@ object-copy@^0.1.0:
     copy-descriptor "^0.1.0"
     define-property "^0.2.5"
     kind-of "^3.0.3"
+
+object-hash@^1.3.1:
+  version "1.3.1"
+  resolved "https://registry.yarnpkg.com/object-hash/-/object-hash-1.3.1.tgz#fde452098a951cb145f039bb7d455449ddc126df"
+  integrity sha512-OSuu/pU4ENM9kmREg0BdNrUDIl1heYa4mBZacJc+vVWz4GtAwu7jO8s4AIt2aGRUTqxykpWzI3Oqnsm13tTMDA==
 
 object-visit@^1.0.0:
   version "1.0.1"
