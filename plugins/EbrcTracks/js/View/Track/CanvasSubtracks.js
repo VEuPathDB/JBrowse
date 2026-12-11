@@ -315,19 +315,27 @@ function (
             // This must match the value set in "MultiRectLayout"
             var sumHeights = 3;
             var top = 0;
+            var pitchY = thisB.layout.pitchY;
             array.forEach(thisB.layout.layouts, function (layout, i) {
                 var subtrackHeight = thisB.subtracks[i].height;
-                var actualSubtrackHeight = layout.pTotalHeight - layout.sTop + 1;
 
-                actualSubtrackHeight = actualSubtrackHeight < thisB.minSubtrackHeight ? thisB.minSubtrackHeight : actualSubtrackHeight;
+                // pTotalHeight is 0 until a rect is laid out. A concurrent pass
+                // may have cleared the layout, and measuring it then yields
+                // minSubtrackHeight, which differs from the height the previous
+                // render measured and so redraws forever.
+                if(layout.pTotalHeight > 0) {
+                    var actualSubtrackHeight = layout.pTotalHeight - layout.sTop + 1;
 
-                if(actualSubtrackHeight != subtrackHeight) {
-                    thisB.subtracks[i].height = actualSubtrackHeight;
-                    redraw = true;
+                    actualSubtrackHeight = actualSubtrackHeight < thisB.minSubtrackHeight ? thisB.minSubtrackHeight : actualSubtrackHeight;
+
+                    if(actualSubtrackHeight != subtrackHeight) {
+                        thisB.subtracks[i].height = actualSubtrackHeight;
+                        redraw = true;
+                    }
                 }
 
                 top = sumHeights;
-                thisB.subtracks[i].top = top * thisB.pitchY;
+                thisB.subtracks[i].top = top * pitchY;
                 sumHeights = sumHeights + thisB.subtracks[i].height;
                 layout.sTop = top;
             });
